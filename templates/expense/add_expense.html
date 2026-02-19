@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense</title>
+</head>
+<body>
+<h1>Add expense</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type = "submit">Save</button>
+
+</form><br>
+<a href ="{% url 'logout'%}">LOGOUT</a><br>
+
+<h3>Your Expense</h3>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>User</th>
+    </tr>
+    {% for i in expenses %}
+    <tr>
+        <td>{{i.title}}</td>
+        <td>{{i.amount}}</td>
+        <td>{{i.category}}</td>
+        <td>{{i.date}}</td>
+        <td>{{i.description}}</td>
+        <td>{{i.user}}</td>
+        <td><a href = "{% url 'delete_expence' i.id%}">DELETE</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">NO EXPENCE ADDED YET</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
